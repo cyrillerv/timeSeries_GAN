@@ -144,3 +144,14 @@ class TimeGANTrainer:
                 history[key].append(sum(epoch_loss[key]) / len(epoch_loss[key]))
                 
         return history
+
+    def save_models(self, path):
+            # Cette compréhension de liste récupère les variables de classe (MAJUSCULES)
+            config_dict = {k: v for k, v in vars(self.conf.__class__).items() if not k.startswith('__')}
+
+            torch.save({
+                'generator_state_dict': self.generator.state_dict(),
+                'embedder_state_dict': self.embedder.state_dict(),
+                'recovery_state_dict': self.recovery.state_dict(),
+                'config': config_dict 
+            }, path)

@@ -55,6 +55,9 @@ if __name__ == "__main__":
     print("--- Phase 3: Joint Training ---")
     joint_loss_history = trainer.train_joint(dataloader)
 
+    print("Sauvegarde du modèle en cours...")
+    trainer.save_models("timegan_prod.pth")
+    print("Modèle sauvegardé avec succès.")
 
     plot_loss({key: value[1:] for key,value in joint_loss_history.items()})
 
